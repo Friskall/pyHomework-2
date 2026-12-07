@@ -74,8 +74,8 @@ class PositiveNumbers(Numbers):
 """
 num1 = Numbers(5)
 num2 = Numbers.input_number("Type number #1: ")
-num1pos = PositiveNumber(5)
-num2pos = PositiveNumber.input_number("Type number #2: ")
+num1pos = PositiveNumbers(5)
+num2pos = PositiveNumbers.input_number("Type number #2: ")
 num3rand = Numbers.random_number(0,20)
 num4list = Numbers.input_list("Type numbers: ")
 """
@@ -115,6 +115,6 @@ class Strings:
 
 
 """
-user_input1 = String.valid_string("Enter a string: ")
-user_input2 = String("String")
+user_input1 = Strings.valid_string("Enter a string: ")
+user_input2 = Strings("String")
 """
