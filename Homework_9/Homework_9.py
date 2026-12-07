@@ -12,23 +12,23 @@ user_num1a=PositiveNumbers.input_number("Type number 1: ")
 user_num1b=PositiveNumbers.input_number("Type number 2: ")
 
 def task_1(num1:int=1, num2:int=1):
-        res_pos = 0
-        res_neg = 0
+        res_even = 0
+        res_odd = 0
         total_pos = []
         total_neg = []
-        for i in range(num1 if num1 < num2 else num2, (num2 if num1 < num2 else num1)+5):
+        for i in range(num1 if num1 < num2 else num2, (num2 if num1 < num2 else num1)+1):
             if i % 2 == 0 and i % 9 == 0:
-                res_pos += i
+                res_even += i
                 total_pos.append(i)
             elif i % 2 != 0 and i % 9 == 0:
-                res_neg += i
+                res_odd += i
                 total_neg.append(i)
 
         return (
-                   f"\nTotal summ of positive {total_pos} numbers = {res_pos:.2f}"
-                + (f"\nAverage of positive numbers: {res_pos / len(total_pos):.2f}" if len(total_pos) > 0 else "\nZero possitive numbers")
-                +  f"\nTotal summ of negative {total_neg} numbers = {res_neg:.2f}"
-                + (f"\nAverage of negative numbers: {res_neg / len(total_neg):.2f}" if len(total_neg) > 0 else "\nZero negative numbers")
+                   f"\nTotal summ of positive {total_pos} numbers = {res_even:.2f}"
+                + (f"\nAverage of positive numbers: {res_even / len(total_pos):.2f}" if len(total_pos) > 0 else "\nZero possitive numbers")
+                +  f"\nTotal summ of negative {total_neg} numbers = {res_odd:.2f}"
+                + (f"\nAverage of negative numbers: {res_odd / len(total_neg):.2f}" if len(total_neg) > 0 else "\nZero negative numbers")
         )
 
 print(task_1(user_num1a, user_num1b))
@@ -58,7 +58,7 @@ task_2(user_num2a, user_str2a)
 
 # Задание 3
 print("\nЗадание 3\n"
-+"Пользователь вводит с клавиатуры числа. Если число больше нуля нужно вывести надпись\n"
++"Пользователь вводит с клавиатуры число. Если число больше нуля нужно вывести надпись\n"
 +"«Number is positive», если меньше нуля «Number is negative», если равно нулю\n"
 +"«Number is equal to zero». Когда пользователь вводит число 7 программа прекращает\n"
 +"свою работу и выводит на экран надпись «Good bye!»\n")
@@ -89,14 +89,13 @@ print("\nЗадание 4\n"
 +"прекращает свою работу и выводит на экран надпись «Good bye!»\n")
 
 # """
-
 user_list4a = Numbers.input_list("Type numbers(separated by space): ")
 
 def task_4(*args):
     summ = 0
 
     for num in args:
-        if len(args) == 1 and num == 7:
+        if num == 7:
             return "Good bye!"
         summ += num
     return (f"summ of {args} = {summ}\n"
