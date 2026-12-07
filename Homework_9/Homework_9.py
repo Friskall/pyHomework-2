@@ -12,14 +12,14 @@ print(
 user_num1a=Numbers.input_number("Type number 1: ")
 user_num1b=Numbers.input_number("Type number 2: ")
 
-def task_1(num1:int=1, num2:int=1):
+def task_1(num1=1, num2=1):
         res_even = 0
         res_odd = 0
         res_9 = 0
         total_even = []
         total_odd = []
         total_9 = []
-        for i in range(min(num1, num2), max(num1, num2) + 1):
+        for i in range(int(min(num1, num2)), int(max(num1, num2)) + 1):
             if i % 2 == 0:
                 res_even += i
                 total_even.append(i)
@@ -55,8 +55,8 @@ user_str2a = Strings.input_string("Type the symbol of the line: ")
 
 def task_2(num=1, string:str="*"):
 
-    for i in range(num):
-        print(string)
+    for i in range(int(num)):
+        print(string[0])
 
 print("\n")
 task_2(user_num2a, user_str2a)
@@ -74,7 +74,7 @@ print("\nЗадание 3\n"
 
 user_num3a = Numbers.input_number("Type any number: ")
 
-def task_3(num:int=1):
+def task_3(num=1):
     if num == 7:
         return "Good bye!"
 
