@@ -1,9 +1,10 @@
 import random
 
+
 # -----------------------------Class Numbers-----------------------------
 class Numbers:
 
-    def __init__(self,number):
+    def __init__(self, number):
         self.number = number
 
     def __str__(self):
@@ -60,6 +61,7 @@ class Numbers:
         number = random.randint(low, high)
         return number
 
+
 class PositiveNumbers(Numbers):
 
     @Numbers.number.setter
@@ -67,6 +69,7 @@ class PositiveNumbers(Numbers):
         Numbers.number.fset(self, value)
         if value <= 0:
             raise ValueError("Error! Number must be positive")
+
 
 """
 num1 = Numbers(5)
@@ -76,10 +79,12 @@ num2pos = PositiveNumber.input_number("Type number #2: ")
 num3rand = Numbers.random_number(0,20)
 num4list = Numbers.input_list("Type numbers: ")
 """
+
+
 # -----------------------------Class Strings-----------------------------
 class Strings:
 
-    def __init__(self, string:str):
+    def __init__(self, string: str):
         self.string = string
 
     def __str__(self):
@@ -90,7 +95,7 @@ class Strings:
         return self._string
 
     @string.setter
-    def string(self, value:str):
+    def string(self, value: str):
         cleaned_value = str(value).strip()
         if cleaned_value == "":
             raise ValueError("Error! Input cannot be empty")
@@ -99,7 +104,7 @@ class Strings:
         self._string = cleaned_value
 
     @staticmethod
-    def input_string(message:str) -> str:
+    def input_string(message: str) -> str:
         while True:
             user_input = input(message)
             try:
@@ -107,6 +112,8 @@ class Strings:
                 return str(obj)
             except ValueError as err:
                 print(err)
+
+
 """
 user_input1 = String.valid_string("Enter a string: ")
 user_input2 = String("String")
