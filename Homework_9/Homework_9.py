@@ -1,4 +1,4 @@
-from objects import *
+from objects import Numbers, PositiveNumbers, Strings
 
 # Задание 1
 print(
@@ -124,5 +124,4 @@ def task_4(*args):
 print(task_4(*user_list4a))
 
 # """
-
 
