@@ -18,7 +18,7 @@ def task_1(num1:int=1, num2:int=1):
         total_even = []
         total_odd = []
         total_9 = []
-        for i in range(num1 if num1 < num2 else num2, (num2 if num1 < num2 else num1)+1):
+        for i in range(min(num1, num2), max(num1, num2) + 1):
             if i % 2 == 0:
                 res_even += i
                 total_even.append(i)
@@ -31,11 +31,11 @@ def task_1(num1:int=1, num2:int=1):
 
         return (
                    f"\nTotal summ of even {total_even} numbers = {res_even:.2f}"
-                + (f"\nAverage of even numbers: {res_even / len(total_even):.2f}" if len(total_even) > 0 else "\nZero possitive numbers")
+                + (f"\nAverage of even numbers: {res_even / len(total_even):.2f}" if len(total_even) > 0 else "\nNo even numbers")
                 +  f"\nTotal summ of odd {total_odd} numbers = {res_odd:.2f}"
-                + (f"\nAverage of odd numbers: {res_odd / len(total_odd):.2f}" if len(total_odd) > 0 else "\nZero negative numbers")
+                + (f"\nAverage of odd numbers: {res_odd / len(total_odd):.2f}" if len(total_odd) > 0 else "\nNo odd numbers")
                 + f"\nTotal summ of number divided by 9 {total_9} = {res_9:.2f}"
-                + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nZero negative numbers")
+                + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nZNo numbers divided by 9")
         )
 
 print(task_1(user_num1a, user_num1b))
@@ -53,9 +53,9 @@ print("\nЗадание 2\n"
 user_num2a = PositiveNumbers.input_number("Type length of the line: ")
 user_str2a = Strings.input_string("Type the symbol of the line: ")
 
-def task_2(num:int=1, string:str="*"):
+def task_2(num=1, string:str="*"):
 
-    for i in range(int(num)):
+    for i in range(num):
         print(string)
 
 print("\n")
@@ -113,3 +113,4 @@ def task_4(*args):
 print(task_4(*user_list4a))
 
 # """
+
