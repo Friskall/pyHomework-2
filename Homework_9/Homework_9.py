@@ -14,21 +14,28 @@ user_num1b=PositiveNumbers.input_number("Type number 2: ")
 def task_1(num1:int=1, num2:int=1):
         res_even = 0
         res_odd = 0
-        total_pos = []
-        total_neg = []
+        res_9 = 0
+        total_even = []
+        total_odd = []
+        total_9 = []
         for i in range(num1 if num1 < num2 else num2, (num2 if num1 < num2 else num1)+1):
-            if i % 2 == 0 and i % 9 == 0:
+            if i % 2 == 0:
                 res_even += i
-                total_pos.append(i)
-            elif i % 2 != 0 and i % 9 == 0:
+                total_even.append(i)
+            elif i % 2 != 0:
                 res_odd += i
-                total_neg.append(i)
+                total_odd.append(i)
+            if i % 9 == 0:
+                res_9 += i
+                total_9.append(i)
 
         return (
-                   f"\nTotal summ of positive {total_pos} numbers = {res_even:.2f}"
-                + (f"\nAverage of positive numbers: {res_even / len(total_pos):.2f}" if len(total_pos) > 0 else "\nZero possitive numbers")
-                +  f"\nTotal summ of negative {total_neg} numbers = {res_odd:.2f}"
-                + (f"\nAverage of negative numbers: {res_odd / len(total_neg):.2f}" if len(total_neg) > 0 else "\nZero negative numbers")
+                   f"\nTotal summ of even {total_even} numbers = {res_even:.2f}"
+                + (f"\nAverage of even numbers: {res_even / len(total_even):.2f}" if len(total_even) > 0 else "\nZero possitive numbers")
+                +  f"\nTotal summ of odd {total_odd} numbers = {res_odd:.2f}"
+                + (f"\nAverage of odd numbers: {res_odd / len(total_odd):.2f}" if len(total_odd) > 0 else "\nZero negative numbers")
+                + f"\nTotal summ of number divided by 9 {total_9} = {res_9:.2f}"
+                + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nZero negative numbers")
         )
 
 print(task_1(user_num1a, user_num1b))
