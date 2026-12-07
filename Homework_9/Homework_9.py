@@ -8,8 +8,8 @@ print(f"Задание 1\n"
 
 # """
 
-user_num1a=PositiveNumbers.input_number("Type number 1: ")
-user_num1b=PositiveNumbers.input_number("Type number 2: ")
+user_num1a=Numbers.input_number("Type number 1: ")
+user_num1b=Numbers.input_number("Type number 2: ")
 
 def task_1(num1:int=1, num2:int=1):
         res_even = 0
@@ -30,14 +30,13 @@ def task_1(num1:int=1, num2:int=1):
                 total_9.append(i)
 
         return (
-                   f"\nTotal summ of even {total_even} numbers = {res_even:.2f}"
+                   f"\nTotal of even {total_even} numbers = {res_even:.2f}"
                 + (f"\nAverage of even numbers: {res_even / len(total_even):.2f}" if len(total_even) > 0 else "\nNo even numbers")
-                +  f"\nTotal summ of odd {total_odd} numbers = {res_odd:.2f}"
+                +  f"\nTotal of odd {total_odd} numbers = {res_odd:.2f}"
                 + (f"\nAverage of odd numbers: {res_odd / len(total_odd):.2f}" if len(total_odd) > 0 else "\nNo odd numbers")
-                + f"\nTotal summ of number divided by 9 {total_9} = {res_9:.2f}"
+                + f"\nTotal of number divided by 9 {total_9} = {res_9:.2f}"
                 + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nNo numbers divided by 9")
         )
-
 print(task_1(user_num1a, user_num1b))
 
 # """
@@ -67,7 +66,7 @@ task_2(user_num2a, user_str2a)
 print("\nЗадание 3\n"
 +"Пользователь вводит с клавиатуры число. Если число больше нуля нужно вывести надпись\n"
 +"«Number is positive», если меньше нуля «Number is negative», если равно нулю\n"
-+"«Number is equal to zero». Когда пользователь вводит число 7 программа прекращает\n"
++"«Number is equal to zero». Если пользователь вводит число 7 программа прекращает\n"
 +"свою работу и выводит на экран надпись «Good bye!»\n")
 
 # """
@@ -99,7 +98,7 @@ print("\nЗадание 4\n"
 user_list4a = Numbers.input_list("Type numbers(separated by space): ")
 
 def task_4(*args):
-    summ = 0
+    total = 0
     processed = []
     has_seven = False
 
@@ -107,13 +106,13 @@ def task_4(*args):
         if num == 7:
             has_seven = True
             break
-        summ += num
+        total += num
         processed.append(num)
 
     bye = "\nGood bye!" if has_seven else ""
 
     return (
-        (f"\nsumm of {tuple(processed)} = {summ}\n"
+        (f"\nTotal of {tuple(processed)} = {total}\n"
          + f"{min(processed)} is minimal number\n"
          + f"{max(processed)} is maximal number"
          + bye)
