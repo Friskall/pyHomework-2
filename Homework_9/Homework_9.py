@@ -35,7 +35,7 @@ def task_1(num1:int=1, num2:int=1):
                 +  f"\nTotal summ of odd {total_odd} numbers = {res_odd:.2f}"
                 + (f"\nAverage of odd numbers: {res_odd / len(total_odd):.2f}" if len(total_odd) > 0 else "\nNo odd numbers")
                 + f"\nTotal summ of number divided by 9 {total_9} = {res_9:.2f}"
-                + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nZNo numbers divided by 9")
+                + (f"\nAverage of number divided by 9: {res_9 / len(total_9):.2f}" if len(total_9) > 0 else "\nNo numbers divided by 9")
         )
 
 print(task_1(user_num1a, user_num1b))
@@ -100,14 +100,25 @@ user_list4a = Numbers.input_list("Type numbers(separated by space): ")
 
 def task_4(*args):
     summ = 0
+    processed = []
+    has_seven = False
 
     for num in args:
         if num == 7:
-            return "Good bye!"
+            has_seven = True
+            break
         summ += num
-    return (f"summ of {args} = {summ}\n"
-            +f"{min(args)} is minimal number\n"
-            +f"{max(args)} is maximal number")
+        processed.append(num)
+
+    bye = "\nGood bye!" if has_seven else ""
+
+    return (
+        (f"\nsumm of {tuple(processed)} = {summ}\n"
+         + f"{min(processed)} is minimal number\n"
+         + f"{max(processed)} is maximal number"
+         + bye)
+        if processed else "Good bye!"
+    )
 
 
 print(task_4(*user_list4a))
