@@ -50,7 +50,7 @@ def task_2(num1, num2, target=1):
                 for j in range(len(s)):
                     if s[i] == s[j]:
                         same_digits += 1
-                if same_digits == target:
+                if same_digits >= target:
                     count += 1
                     result.append(num)
                     break
@@ -90,6 +90,7 @@ def task_4(num:int=1):
         if i not in "36":
             result += i
 
-    return int(result) if result else 0
+    return int(result) if result.lstrip("-").isdigit() else 0
 
 print(task_4(user_num_a4))
+
